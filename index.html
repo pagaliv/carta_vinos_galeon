@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redirigiendo al catálogo...</title>
+    <title>Redirigiendo a Bodega Galeón...</title>
+    <meta name="robots" content="noindex,follow">
     <style>
         body {
             margin: 0;
@@ -49,53 +50,47 @@
             text-decoration: none;
             border-radius: 25px;
             font-weight: bold;
+            display: inline-block;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="loading">🔄 Cargando catálogo de vinos...</div>
+        <div class="loading">🔄 Abriendo la web de Bodega Galeón...</div>
         <div class="spinner"></div>
         <p>Si la redirección no funciona automáticamente:</p>
-        <a href="#" id="manualLink" class="manual-link">Abrir catálogo manualmente</a>
+        <a href="https://bodega-galeon-web.onrender.com/vinos/" id="manualLink" class="manual-link">Abrir la web manualmente</a>
     </div>
 
     <script>
-        // Obtener el número de página desde la URL
-        function getPageNumber() {
-            const urlParams = new URLSearchParams(window.location.search);
-            return urlParams.get('pagina') || '1';
+        // Los QR antiguos traían ?pagina=N, el número de página de la ficha
+        // técnica original: 1 Monastel, 2 Tío Manolo, 3 Espumoso Rosé, 4 El
+        // Poste, 5 Blanc de Noirs, 6 Vermut. El sitio nuevo resuelve ese número
+        // en /ficha/?pagina=N, así que el reparto vive allí y no aquí: si algún
+        // día cambia, cambia en un solo sitio.
+        var SITIO = 'https://bodega-galeon-web.onrender.com';
+
+        function destino() {
+            var pagina = new URLSearchParams(window.location.search).get('pagina');
+            return pagina
+                ? SITIO + '/ficha/?pagina=' + encodeURIComponent(pagina)
+                : SITIO + '/vinos/';
         }
 
-        // Crear URL del PDF con la página específica (usa el nuevo nombre sin espacios ni acentos)
-        function createPdfUrl() {
-            const page = getPageNumber();
-            return `ficha-tecnica-galeon.pdf#page=${page}`;
+        function redirigir() {
+            window.location.replace(destino());
         }
 
-        // Redirigir automáticamente
-        function redirectToPdf() {
-            const pdfUrl = createPdfUrl();
-            
-            // Intentar redirección automática
-            window.location.href = pdfUrl;
-            
-            // Si después de 2 segundos no redirige, mostrar opción manual
-            setTimeout(() => {
-                document.getElementById('manualLink').href = pdfUrl;
-                document.querySelector('.loading').textContent = '⚠️ Redirección automática falló';
-                document.querySelector('p').style.display = 'block';
-            }, 2000);
+        document.getElementById('manualLink').href = destino();
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', redirigir);
+        } else {
+            redirigir();
         }
 
-        // Actualizar el enlace manual
-        document.getElementById('manualLink').href = createPdfUrl();
-        
-        // Intentar redirección cuando la página cargue
-        document.addEventListener('DOMContentLoaded', redirectToPdf);
-        
-        // También intentar si el usuario hace clic en cualquier parte
-        document.body.addEventListener('click', redirectToPdf);
+        // Si el visitante toca la pantalla antes de que salte la redirección.
+        document.body.addEventListener('click', redirigir);
     </script>
 </body>
 </html>
