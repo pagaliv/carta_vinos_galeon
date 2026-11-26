@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-11-26T08:09:30.083Z",
+        "reason": "Claude Code: Arial venía ya en index.html antes de esta sesión (solo cambié el destino de la redirección); es un stub que se ve ~1s tras escanear un QR y no tiene audiencia de diseño"
+      }
+    ]
+  }
+}

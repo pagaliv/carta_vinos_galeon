@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirigiendo a Bodega Galeón...</title>
+    <meta name="robots" content="noindex,follow">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #8B0000, #600000);
+            color: white;
+            text-align: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        .loading {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .spinner {
+            border: 4px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top: 4px solid white;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .manual-link {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: white;
+            color: #8B0000;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="loading">🔄 Abriendo la web de Bodega Galeón...</div>
+        <div class="spinner"></div>
+        <p>Si la redirección no funciona automáticamente:</p>
+        <a href="https://bodega-galeon-web.onrender.com/vinos/" id="manualLink" class="manual-link">Abrir la web manualmente</a>
+    </div>
+
+    <script>
+        // Esta carpeta se llama «catalogo-con-marcadores.pdf» a propósito, con la
+        // extensión incluida. Los primeros QR de la bodega se imprimieron con la
+        // dirección .../catalogo-con-marcadores.pdf#page=N, y un código pegado a
+        // una botella vive más que la web que lo generó. GitHub Pages, al pedir
+        // /catalogo-con-marcadores.pdf, ve que es un directorio, responde 301 a
+        // /catalogo-con-marcadores.pdf/ y sirve este fichero. El navegador
+        // conserva el #page=N en el salto, y de ahí sale el vino.
+        var SITIO = 'https://bodega-galeon-web.onrender.com';
+
+        function destino() {
+            var m = /page=([0-9]+)/.exec(window.location.hash);
+            return m
+                ? SITIO + '/ficha/?pagina=' + encodeURIComponent(m[1])
+                : SITIO + '/vinos/';
+        }
+
+        function redirigir() {
+            window.location.replace(destino());
+        }
+
+        document.getElementById('manualLink').href = destino();
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', redirigir);
+        } else {
+            redirigir();
+        }
+
+        document.body.addEventListener('click', redirigir);
+    </script>
+</body>
+</html>

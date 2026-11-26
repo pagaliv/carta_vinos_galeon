@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bodega Galeón</title>
+    <meta name="robots" content="noindex,follow">
+    <!-- Todo va en línea a propósito: en una página de 404 las rutas relativas se
+         resuelven contra la dirección que falló, no contra esta, así que un
+         fichero externo se pediría a un sitio que no existe. -->
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #8B0000, #600000);
+            color: white;
+            text-align: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        .manual-link {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: white;
+            color: #8B0000;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="loading">Esta página ya no existe.</div>
+        <p>El catálogo se ha mudado a la web de Bodega Galeón:</p>
+        <a href="https://bodega-galeon-web.onrender.com/vinos/" id="manualLink" class="manual-link">Ver los vinos</a>
+    </div>
+
+    <script>
+        // Los QR antiguos traían ...#page=N. Si la carpeta con nombre de PDF no
+        // bastara y esta página acabara sirviendo su dirección, el número sigue
+        // resolviendo aquí. Es la misma lógica que lleva el index.html de esa
+        // carpeta; está duplicada porque una de las dos rutas no se puede
+        // comprobar hasta que el sitio esté desplegado.
+        var SITIO = 'https://bodega-galeon-web.onrender.com';
+        var m = /page=([0-9]+)/.exec(window.location.hash);
+        if (m) {
+            window.location.replace(SITIO + '/ficha/?pagina=' + encodeURIComponent(m[1]));
+        }
+    </script>
+</body>
+</html>
